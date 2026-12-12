@@ -1,0 +1,448 @@
+
+/* =================================
+   HONNE TIME 投稿一覧
+================================= */
+
+/* ページ全体 */
+.tweets-page {
+  background-color: #fff8fb;
+  min-height: 100vh;
+  color: #806b78;
+  font-family: sans-serif;
+  margin: 0;
+  padding-bottom: 30px;
+}
+
+/* ヘッダー */
+.site-header {
+  height: 68px;
+  background-color: #fff0f7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+}
+
+.site-logo {
+  color: #df83ad;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-link {
+  color: #df83ad;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* コンテンツ全体 */
+.tweets-container {
+  width: 84%;
+  max-width: 1200px;
+  margin: 35px auto;
+}
+
+/* ページタイトル */
+.tweets-title {
+  background-color: #f9cfe0;
+  border-radius: 25px;
+  padding: 30px 40px;
+  margin-bottom: 25px;
+}
+
+.tweets-title h1 {
+  color: #a85e82;
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.tweets-title p {
+  color: #987b8a;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* セクション共通 */
+.search-section,
+.tag-section,
+.posts-section {
+  margin-bottom: 25px;
+}
+
+.search-section {
+  background-color: white;
+  padding: 25px 30px;
+  border-radius: 22px;
+  box-shadow: 0 3px 12px rgba(190, 130, 155, 0.08);
+}
+
+.tweets-page h2 {
+  color: #ad7290;
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.tweets-page section p {
+  font-size: 13px;
+  color: #a18a96;
+}
+
+/* 入力欄共通 */
+.tweets-page input[type="text"] {
+  box-sizing: border-box;
+  background-color: #fff9fb;
+  border: 1px solid #f1c6d8;
+  border-radius: 25px;
+  padding: 12px 18px;
+  font-size: 14px;
+  outline: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tweets-page input[type="text"]:focus {
+  border-color: #df91b3;
+}
+
+/* 検索フォーム */
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.search-form input[type="text"] {
+  flex: 1;
+  width: 100%;
+}
+
+/* ボタン共通 */
+.tweets-page input[type="submit"] {
+  background-color: #e9a8c4;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tweets-page input[type="submit"]:hover {
+  background-color: #d987aa;
+}
+
+/* タグ検索・追加 */
+.tag-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.tag-search,
+.tag-add {
+  border-radius: 22px;
+  padding: 25px;
+}
+
+.tag-search {
+  background-color: #fff0d8;
+}
+
+.tag-search h2 {
+  color: #b68a50;
+}
+
+.tag-add {
+  background-color: #e1ebff;
+}
+
+.tag-add h2 {
+  color: #6689bb;
+}
+
+/* タグ一覧 */
+.tag-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag-list li {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #967b8a;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.tag-list input {
+  accent-color: #df91b3;
+}
+
+/* タグ追加フォーム */
+.tag-add input[type="text"] {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* 投稿一覧 */
+.posts-section {
+  margin-top: 40px;
+}
+
+.posts-section h2 {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.tweet-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* 投稿カード */
+.tweet-card {
+  background-color: white;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 4px 13px rgba(190, 130, 155, 0.09);
+  transition: 0.2s;
+  min-width: 0;
+}
+
+.tweet-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(190, 130, 155, 0.16);
+}
+
+.tweet-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #f9e2ec;
+  padding-bottom: 12px;
+}
+
+.tweet-card-title h3 {
+  color: #a85e82;
+  font-size: 19px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tweet-card-title span {
+  color: #e9a8c4;
+  font-size: 22px;
+}
+
+.tweet-body {
+  color: #786c73;
+  font-size: 14px;
+  line-height: 1.9;
+  min-height: 50px;
+  overflow-wrap: anywhere;
+}
+
+.tweet-name {
+  color: #b18b9e;
+  font-size: 12px;
+  text-align: right;
+  margin-top: 15px;
+}
+
+/* 投稿カード内のリンク */
+.tweet-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tweet-links a,
+.tweet-links button {
+  display: inline-block;
+  border: none;
+  border-radius: 20px;
+  padding: 9px 15px;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tweet-links .detail-link {
+  background-color: #fce6ef;
+  color: #b46e8e;
+}
+
+.tweet-links .edit-link {
+  background-color: #e6efff;
+  color: #6689bb;
+}
+
+.tweet-links .delete-button {
+  background-color: #f6e9e9;
+  color: #ad7777;
+}
+
+.tweet-links form {
+  margin: 0;
+}
+
+/* 投稿がないとき */
+.no-posts {
+  background-color: white;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+}
+
+/* 新規投稿ボタン */
+.new-post-section {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.new-post-button {
+  display: inline-block;
+  background-color: #e9a8c4;
+  color: white;
+  padding: 16px 55px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.new-post-button:hover {
+  background-color: #d987aa;
+  transform: translateY(-2px);
+}
+
+/* 診断・お題ガチャ */
+.other-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.diagnosis-link,
+.prompt-link {
+  border-radius: 22px;
+  padding: 25px;
+  text-align: center;
+}
+
+.diagnosis-link {
+  background-color: #f9cfe0;
+}
+
+.prompt-link {
+  background-color: #fff0d8;
+}
+
+.diagnosis-link h3 {
+  color: #a85e82;
+}
+
+.prompt-link h3 {
+  color: #b68a50;
+}
+
+.diagnosis-link p,
+.prompt-link p {
+  font-size: 13px;
+}
+
+.diagnosis-link a,
+.prompt-link a {
+  display: block;
+  background-color: white;
+  border-radius: 25px;
+  padding: 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.diagnosis-link a {
+  color: #b46e8e;
+}
+
+.prompt-link a {
+  color: #b68a50;
+}
+
+/* メインページに戻る */
+.back-home {
+  text-align: center;
+  margin: 35px 0;
+}
+
+.back-home a {
+  display: inline-block;
+  background-color: #f9d7e5;
+  color: #a85e82;
+  padding: 13px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* フッター */
+.site-footer {
+  text-align: center;
+  color: #d88bab;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 25px;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width: 768px) {
+
+  .tweets-container {
+    width: 90%;
+    margin: 25px auto;
+  }
+
+  .tweets-title {
+    padding: 25px;
+  }
+
+  .tweets-title h1 {
+    font-size: 24px;
+  }
+
+  .tag-section,
+  .other-links {
+    grid-template-columns: 1fr;
+  }
+
+  .tweet-list {
+    grid-template-columns: 1fr;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form input[type="submit"] {
+    width: 100%;
+  }
+
+  .new-post-button {
+    width: 75%;
+    padding: 15px 10px;
+  }
+
+}
