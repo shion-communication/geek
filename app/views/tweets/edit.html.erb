@@ -1,0 +1,27 @@
+<h1>投稿編集</h1>
+
+<%= form_with model: @tweet do |form| %>
+  
+  <div>
+    <%= form.label :title, "タイトル" %>
+    <%= form.text_area :title %>
+  </div>
+
+
+  <div>
+    <%= form.label :body, "内容" %>
+    <%= form.text_area :body %>
+  </div>
+
+  <div>
+    <%= form.label :name, "ユーザーネーム" %>
+    <%= form.text_area :name %>
+  </div>
+
+  <div>
+    <%= form.submit "更新する" %>
+  </div>
+<% end %>
+
+<%= link_to "投稿詳細に戻る", tweet_path(@tweet) %>
+<%= link_to "編集せずに戻る", tweets_path %>

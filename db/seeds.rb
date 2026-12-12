@@ -1,0 +1,5 @@
+Tag.find_or_create_by(name: 'インドア')
+Tag.find_or_create_by(name: 'アウトドア')
+Tag.find_or_create_by(name: 'ごはん')
+Tag.find_or_create_by(name: 'ドライブ')
+Tag.find_or_create_by(name: '観光')

@@ -1,0 +1,51 @@
+<h1>投稿一覧</h1>
+
+<h3>投稿を検索</h3>
+<%= form_with url: tweets_path, method: :get do %>
+  <%= text_field_tag :search, params[:search] %>
+  <%= submit_tag "検索する" %>
+<% end %>
+
+<% @tweets.each do |tweet| %>
+  <div>
+    <p><%= tweet.title %></p>
+    <p><%= tweet.body %></p>
+    <p><%= tweet.name %></p>
+
+    <%= link_to "詳細", tweet_path(tweet) %>
+    <%= link_to "編集", edit_tweet_path(tweet) %>
+
+    <%= button_to "削除", tweet_path(tweet),
+        method: :delete,
+        data: { turbo_confirm: "本当に削除しますか？" } %>
+  </div>
+<% end %>
+
+<%= link_to "新規投稿", new_tweet_path %>
+
+
+<%= form_tag({ controller: "tweets", action: "index" }, method: :get) do %>
+  <% Tag.all.each do |t| %>
+    <li><%= check_box :tag_ids, t.name %><%= t.name %></li>
+  <% end %>
+  <%= submit_tag "検索" %>
+<% end %>
+
+<%= form_tag({ controller: "tweets", action: "index" }, method: :get) do %>
+  <%= text_field_tag :tag %>
+  <%= submit_tag "タグを追加" %>
+<% end %>
+
+<% tag_filtered = params[:tag_ids].present? && params[:tag_ids].values.any?(&:present?) %>
+
+<% unless tag_filtered %>
+  <%= link_to "診断を始める", new_perfume_path, class: "link" %>
+<% end %>
+
+<% unless tag_filtered %>
+  <%= link_to "お題ガチャ", prompts_path %>
+<% end %>
+
+<% if tag_filtered %>
+  <%= link_to "メインページに戻る", tweets_path %>
+<% end %>

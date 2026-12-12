@@ -1,0 +1,81 @@
+<div class="gacha-page index-page">
+  <% if alert %>
+    <p class="flash-alert"><%= alert %></p>
+  <% end %>
+
+  <div class="bg-deco-layer" aria-hidden="true">
+   <span class="bg-deco bg-star-1">★</span>
+   <span class="bg-deco bg-heart-1">♥</span>
+   <span class="bg-deco bg-sparkle-1">✦</span>
+   <span class="bg-deco bg-heart-2">♥</span>
+   <span class="bg-deco bg-star-2">★</span>
+   <span class="bg-deco bg-heart-3">♥</span>
+   <span class="bg-deco bg-sparkle-2">✦</span>
+   <span class="bg-deco bg-star-3">★</span>
+   <span class="bg-deco bg-heart-4">♥</span>
+   <span class="bg-deco bg-sparkle-3">✦</span>
+   <span class="bg-deco bg-star-4">★</span>
+   <span class="bg-deco bg-heart-5">♥</span>
+   <span class="bg-deco bg-star-5">★</span>
+   <span class="bg-deco bg-heart-6">♥</span>
+   <span class="bg-deco bg-sparkle-4">✦</span>
+   <span class="bg-deco bg-heart-7">♥</span>
+  </div>
+
+  <header class="gacha-header">
+    <h1 class="gacha-title">お題ガチャ</h1>
+    <p class="gacha-subtitle">ハンドルを回して、お題をゲットしよう！</p>
+  </header>
+
+  <div class="gacha-main-content">
+    <!-- 左側：カテゴリーボタン一覧 -->
+    <div class="category-list">
+      <% @categories.each do |key, category| %>
+        <%= link_to category[:name], prompt_path(category: key), class: "category-card" %>
+      <% end %>
+    </div>
+
+    <!-- 右側：吹き出しとガチャガチャイラスト -->
+    <div class="gacha-visual">
+      <div class="speech-bubble">
+        カテゴリーを<br>選んでね
+      </div>
+
+      <div class="gacha-mini-stage">
+        <span class="mini-deco mini-heart-pink">♥</span>
+        <span class="mini-deco mini-heart-purple">♥</span>
+        <span class="mini-deco mini-star-gold">★</span>
+        <span class="mini-deco mini-dots-left">•••</span>
+        <span class="mini-deco mini-dots-right">•••</span>
+
+        <%# app/assets/images/gacha_machine.png を使う場合は下のコメントアウトを外してCSSの .mini-machine を非表示にしてください %>
+        <%# <%= image_tag "gacha_machine.png", alt: "お題ガチャ", class: "gacha-image" %> 
+
+        <div class="mini-machine" aria-hidden="true">
+          <div class="mini-knob"></div>
+          <div class="mini-lid"></div>
+          <div class="mini-dome">
+            <div class="mini-highlight"></div>
+            <div class="mini-cap mc1"><span></span></div>
+            <div class="mini-cap mc2"><span></span></div>
+            <div class="mini-cap mc3"><span></span></div>
+            <div class="mini-cap mc4"><span></span></div>
+            <div class="mini-cap mc5"><span></span></div>
+            <div class="mini-cap mc6"><span></span></div>
+            <div class="mini-cap mc7"><span></span></div>
+            <div class="mini-cap mc8"><span></span></div>
+          </div>
+          <div class="mini-collar"></div>
+          <div class="mini-base">
+            <div class="mini-dial"></div>
+            <div class="mini-slot"></div>
+          </div>
+          <div class="mini-bottom"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+   <div class="back-link-wrapper">
+    <%= link_to "＜ メインページに戻る", tweets_path, class: "main-back-link" %>
+  </div>
+</div>

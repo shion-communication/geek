@@ -1,0 +1,1206 @@
+/* =========================================
+   共通ベース（色味・フォント基準）
+========================================= */
+.gacha-page {
+  position: relative;
+  overflow-x: clip;
+  background-color: #fdf2df;
+  min-height: 100vh;
+  padding: 28px 24px 44px;
+  font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Quicksand", "Yu Gothic", sans-serif;
+  color: #6d584c;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.gacha-page > :not(.bg-deco-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+.flash-alert {
+  max-width: 520px;
+  margin: 0 auto 16px;
+  padding: 10px 16px;
+  background-color: #ffe8ed;
+  border: 2px solid #d995a4;
+  border-radius: 14px;
+  color: #8c4b59;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.gacha-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.gacha-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #a68358;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.04em;
+}
+
+.gacha-subtitle {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #7c6b63;
+  margin: 0 0 12px 0;
+}
+
+.category-badge {
+  display: inline-block;
+  background-color: #fff8fa;
+  border: 2px solid #dfb5ab;
+  color: #6d584c;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 4px 18px;
+  border-radius: 9999px;
+  margin: 0 0 10px 0;
+}
+
+/* =========================================
+   背景の星・ハート装飾（Index / Show 共通）
+========================================= */
+.bg-deco-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.bg-deco {
+  position: absolute;
+  line-height: 1;
+  opacity: 0.78;
+}
+
+.bg-star-1 {
+  top: 4%;
+  left: 3%;
+  font-size: 1.75rem;
+  color: #f6d58e;
+  transform: rotate(-16deg);
+}
+
+.bg-heart-1 {
+  top: 7%;
+  right: 4%;
+  font-size: 1.15rem;
+  color: #f7c3d4;
+  transform: rotate(14deg);
+}
+
+.bg-sparkle-1 {
+  top: 29%;
+  left: 2%;
+  font-size: 0.95rem;
+  color: #d8c3f5;
+  transform: rotate(10deg);
+}
+
+.bg-heart-2 {
+  top: 33%;
+  right: 2%;
+  font-size: 1.8rem;
+  color: #f2b5c8;
+  transform: rotate(-14deg);
+}
+
+.bg-star-2 {
+  bottom: 11%;
+  left: 4%;
+  font-size: 1.05rem;
+  color: #f2cf85;
+  transform: rotate(18deg);
+}
+
+.bg-heart-3 {
+  bottom: 6%;
+  right: 5%;
+  font-size: 1.85rem;
+  color: #e4c7f7;
+  transform: rotate(-10deg);
+}
+
+.bg-sparkle-2 {
+  top: 5%;
+  left: 31%;
+  font-size: 1.65rem;
+  color: #bde6f8;
+  transform: rotate(-8deg);
+}
+
+.bg-star-3 {
+  bottom: 19%;
+  right: 28%;
+  font-size: 0.9rem;
+  color: #e8c57c;
+  transform: rotate(12deg);
+}
+
+.bg-heart-4 {
+  top: 17%;
+  left: 45%;
+  font-size: 0.9rem;
+  color: #f7c3d4;
+  transform: rotate(-12deg);
+}
+
+.bg-sparkle-3 {
+  top: 15%;
+  right: 20%;
+  font-size: 1.6rem;
+  color: #bde6f8;
+  transform: rotate(16deg);
+}
+
+.bg-star-4 {
+  bottom: 5%;
+  left: 38%;
+  font-size: 1.7rem;
+  color: #f6d58e;
+  transform: rotate(-18deg);
+}
+
+.bg-heart-5 {
+  top: 56%;
+  left: 41%;
+  font-size: 1.55rem;
+  color: #e4c7f7;
+  transform: rotate(12deg);
+}
+
+.bg-star-5 {
+  top: 72%;
+  left: 16%;
+  font-size: 1.65rem;
+  color: #f2cf85;
+  transform: rotate(-22deg);
+}
+
+.bg-heart-6 {
+  top: 12%;
+  left: 15%;
+  font-size: 0.85rem;
+  color: #f2b5c8;
+  transform: rotate(20deg);
+}
+
+.bg-sparkle-4 {
+  bottom: 28%;
+  right: 12%;
+  font-size: 1.7rem;
+  color: #d8c3f5;
+  transform: rotate(-14deg);
+}
+
+.bg-heart-7 {
+  bottom: 14%;
+  right: 43%;
+  font-size: 1.1rem;
+  color: #f7c3d4;
+  transform: rotate(8deg);
+}
+
+/* =========================================
+   Indexページ：カテゴリー選択・ミニガチャ
+========================================= */
+.gacha-main-content {
+  max-width: 1240px;
+  width: 94%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 80px;
+  padding-top: 16px;
+}
+
+.category-list {
+  flex: 1.35;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.category-card {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #fff8fa;
+  border: 2.5px solid #dfb5ab;
+  border-radius: 9999px;
+  padding: 18px 36px;
+  text-align: center;
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: #68554b;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.category-card:hover {
+  background-color: #ffeff3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(223, 181, 171, 0.35);
+}
+
+.gacha-visual {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding-top: 4px;
+}
+
+.speech-bubble {
+  position: relative;
+  background-color: #e9f5fc;
+  color: #4f5459;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  padding: 28px 46px;
+  border-radius: 9999px;
+  margin-bottom: 14px;
+  margin-right: 130px;
+  box-shadow:
+    -16px 4px 0 -2px #e9f5fc,
+    16px 6px 0 -2px #e9f5fc,
+    0 -9px 0 -2px #e9f5fc;
+}
+
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -28px;
+  left: 36px;
+  width: 22px;
+  height: 17px;
+  background-color: #e9f5fc;
+  border-radius: 50%;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -47px;
+  left: 20px;
+  width: 13px;
+  height: 10px;
+  background-color: #e9f5fc;
+  border-radius: 50%;
+}
+
+.gacha-mini-stage {
+  position: relative;
+  width: 300px;
+  height: 290px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-left: 135px;
+  margin-top: auto;
+  transform: scale(1.32);
+  transform-origin: bottom center;
+}
+
+.gacha-image {
+  display: block;
+  width: 320px;
+  max-width: none;
+  height: auto;
+  margin-left: 135px;
+  margin-top: 24px;
+}
+
+.mini-deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.mini-heart-pink {
+  top: 44px;
+  left: 16px;
+  font-size: 1.15rem;
+  color: #f4b8e4;
+  transform: rotate(-12deg);
+}
+
+.mini-heart-purple {
+  top: 98px;
+  right: 8px;
+  font-size: 0.95rem;
+  color: #e2c2f0;
+  transform: rotate(15deg);
+}
+
+.mini-star-gold {
+  bottom: 64px;
+  left: 24px;
+  font-size: 0.95rem;
+  color: #c4a369;
+}
+
+.mini-dots-left {
+  bottom: 98px;
+  left: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #b8aba0;
+  transform: rotate(-28deg);
+}
+
+.mini-dots-right {
+  top: 48px;
+  right: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #b8aba0;
+  transform: rotate(26deg);
+}
+
+.mini-machine {
+  position: relative;
+  width: 156px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mini-knob {
+  width: 22px;
+  height: 12px;
+  background-color: #f7c3ce;
+  border: 2.5px solid #d995a4;
+  border-radius: 50%;
+  margin-bottom: -5px;
+  z-index: 4;
+}
+
+.mini-lid {
+  width: 90px;
+  height: 26px;
+  background-color: #f7c3ce;
+  border: 2.5px solid #d995a4;
+  border-radius: 50% 50% 22% 22% / 85% 85% 22% 22%;
+  margin-bottom: -15px;
+  z-index: 3;
+}
+
+.mini-dome {
+  position: relative;
+  width: 146px;
+  height: 136px;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f8f2f7 68%, #ebe0ea 100%);
+  border: 2.5px solid #d5c4d2;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.mini-highlight {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 36px;
+  height: 18px;
+  background-color: rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  z-index: 4;
+}
+
+.mini-cap {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #c7b8c4;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.mini-cap span {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: #ffffff;
+  border-top: 2px solid #c7b8c4;
+}
+
+.mc1 { background: #ffc7d4; bottom: 8px;  left: 24px; transform: rotate(-20deg); }
+.mc2 { background: #bde6f8; bottom: 6px;  left: 56px; transform: rotate(15deg); }
+.mc3 { background: #fff0b3; bottom: 10px; left: 88px; transform: rotate(-12deg); }
+
+.mc4 { background: #fff0b3; bottom: 34px; left: 16px; transform: rotate(30deg); }
+.mc5 { background: #ffc7d4; bottom: 36px; left: 44px; transform: rotate(-26deg); }
+.mc6 { background: #e3cffc; bottom: 34px; left: 74px; transform: rotate(22deg); }
+.mc7 { background: #bde6f8; bottom: 32px; left: 100px; transform: rotate(-16deg); }
+
+.mc8 { background: #e3cffc; bottom: 60px; left: 38px; transform: rotate(-18deg); }
+
+.mini-collar {
+  width: 92px;
+  height: 10px;
+  background-color: #f2b3c1;
+  border: 2.5px solid #d995a4;
+  border-radius: 8px;
+  margin-top: -7px;
+  z-index: 2;
+}
+
+.mini-base {
+  position: relative;
+  width: 116px;
+  height: 62px;
+  background-color: #f7c3ce;
+  border: 2.5px solid #d995a4;
+  border-top: none;
+  border-radius: 12px 12px 6px 6px;
+  margin-top: -3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 6px;
+  box-sizing: border-box;
+}
+
+.mini-dial {
+  width: 24px;
+  height: 24px;
+  background-color: #ffffff;
+  border: 2.5px solid #c7b8c4;
+  border-radius: 50%;
+  position: relative;
+}
+
+.mini-dial::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  right: 3px;
+  height: 4px;
+  background-color: #e6dce4;
+  border: 1.5px solid #b5a4b2;
+  transform: translateY(-50%);
+}
+
+.mini-slot {
+  width: 44px;
+  height: 16px;
+  background-color: #b87a88;
+  border: 2px solid #9e616f;
+  border-radius: 6px 6px 3px 3px;
+}
+
+.mini-bottom {
+  width: 130px;
+  height: 11px;
+  background-color: #eba6b5;
+  border: 2.5px solid #d995a4;
+  border-radius: 9999px;
+  margin-top: -3px;
+}
+
+/* Index：メインページに戻るリンク */
+.gacha-page .back-link-wrapper {
+  margin-top: 44px;
+  text-align: center;
+}
+
+.gacha-page .back-link-wrapper a.main-back-link {
+  display: inline-block;
+  padding: 4px 2px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px dotted #4a5568;
+  border-radius: 0;
+  color: #4a5568;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  box-shadow: none;
+  transition: opacity 0.15s ease;
+}
+
+.gacha-page .back-link-wrapper a.main-back-link:hover {
+  background-color: transparent;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.75;
+}
+
+.gacha-page .back-link-wrapper a.main-back-link:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   Showページ：左側のガチャ本体（比率 2）
+========================================= */
+.show-main-content {
+  max-width: 1140px;
+  width: 94%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 48px;
+  padding-top: 8px;
+}
+
+.gacha-stage {
+  position: relative;
+  flex: 2;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gacha-decoration {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sparkle-yellow-tl { top: -8px; left: 10px; font-size: 2.1rem; color: #ffe8a3; transform: rotate(-12deg); }
+.star-pink-ml      { top: 115px; left: -6px; font-size: 1.9rem; color: #ffc2d1; transform: rotate(-15deg); }
+.sparkle-yellow-bl { bottom: 96px; left: 4px; font-size: 1.9rem; color: #ffe8a3; transform: rotate(10deg); }
+.heart-pink-tr     { top: -24px; right: 12px; font-size: 1.5rem; color: #f3c6ff; transform: rotate(15deg); }
+.ribbon-pink-tr    { top: 32px; right: -8px; font-size: 1.35rem; font-weight: 800; color: #ffb8cc; letter-spacing: -4px; transform: rotate(22deg); }
+.star-pink-br      { bottom: 88px; right: 6px; font-size: 2.1rem; color: #ffc2d1; transform: rotate(18deg); }
+
+.gacha-machine {
+  position: relative;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(1.14);
+  transform-origin: center top;
+  margin-bottom: 84px;
+}
+
+.machine-knob {
+  width: 34px;
+  height: 18px;
+  background-color: #f7c3ce;
+  border: 3px solid #d995a4;
+  border-radius: 50%;
+  margin-bottom: -8px;
+  z-index: 4;
+}
+
+.machine-lid {
+  width: 132px;
+  height: 40px;
+  background-color: #f7c3ce;
+  border: 3px solid #d995a4;
+  border-radius: 50% 50% 22% 22% / 85% 85% 22% 22%;
+  margin-bottom: -24px;
+  z-index: 3;
+}
+
+.dome {
+  position: relative;
+  width: 256px;
+  height: 238px;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f6eff5 65%, #e8dce8 100%);
+  border: 3px solid #d5c4d2;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: inset 0 -14px 22px rgba(213, 196, 210, 0.45);
+}
+
+.dome-highlight {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  width: 55px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.capsule {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2.5px solid #c7b8c4;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.capsule span {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: #ffffff;
+  border-top: 2px solid #c7b8c4;
+}
+
+.c1  { background: #ffc7d4; bottom: 12px; left: 40px;  transform: rotate(-18deg); }
+.c2  { background: #bde6f8; bottom: 10px; left: 96px;  transform: rotate(14deg); }
+.c3  { background: #fff0b3; bottom: 14px; left: 152px; transform: rotate(-12deg); }
+
+.c4  { background: #fff0b3; bottom: 52px; left: 24px;  transform: rotate(28deg); }
+.c5  { background: #ffc7d4; bottom: 54px; left: 76px;  transform: rotate(-24deg); }
+.c6  { background: #e3cffc; bottom: 52px; left: 128px; transform: rotate(22deg); }
+.c7  { background: #bde6f8; bottom: 50px; left: 178px; transform: rotate(-16deg); }
+
+.c8  { background: #ffc7d4; bottom: 94px; left: 54px;  transform: rotate(20deg); }
+.c9  { background: #fff0b3; bottom: 92px; left: 110px; transform: rotate(-26deg); }
+.c10 { background: #e3cffc; bottom: 134px; left: 76px;  transform: rotate(-18deg); }
+.c11 { background: #bde6f8; bottom: 132px; left: 130px; transform: rotate(24deg); }
+
+/* ドームの下部を土台に深く腰掛けさせる */
+.collar {
+  width: 142px;
+  height: 16px;
+  background-color: #f2b3c1;
+  border: 3px solid #d995a4;
+  border-radius: 12px;
+  margin-top: -30px;
+  z-index: 3;
+}
+
+.base-body {
+  position: relative;
+  width: 220px;
+  height: 138px;
+  background-color: transparent;
+  border: none;
+  margin-top: -6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.base-trapezoid-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.base-body > :not(.base-trapezoid-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.base-decoration span {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  color: #a86473;
+  background-color: #ffe8ed;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid #d995a4;
+}
+
+.handle-wrapper {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  margin-top: 6px;
+  background-color: #ffffff;
+  border: 3px solid #c7b8c4;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 3;
+}
+
+.handle-bar {
+  width: 34px;
+  height: 9px;
+  background-color: #e6dce4;
+  border: 2px solid #b5a4b2;
+  border-radius: 4px;
+}
+
+.exit-slot {
+  position: relative;
+  width: 64px;
+  height: 36px;
+  background-color: #b87a88;
+  border: 2.5px solid #9e616f;
+  border-radius: 12px 12px 4px 4px;
+  margin-top: auto;
+  overflow: hidden;
+  perspective: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 5;
+}
+
+.dropped-capsule {
+  --cap-top: #ffc7d4;
+  --cap-bottom: #ffffff;
+  --cap-border: #8c6d75;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  transform: translate3d(0, 44px, -40px) scale(0.8);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.25s ease,
+    filter 0.45s ease;
+  filter: drop-shadow(0 2px 3px rgba(109, 88, 76, 0.15));
+}
+
+.dropped-capsule.is-dropping {
+  opacity: 1;
+  transform: translate3d(0, 8px, 46px) scale(1.05);
+  filter: drop-shadow(0 10px 14px rgba(109, 88, 76, 0.28));
+}
+
+.dropped-capsule.is-hidden {
+  opacity: 0;
+  transform: translate3d(24px, 8px, 50px) scale(1.05);
+}
+
+.dropped-capsule-top {
+  position: relative;
+  height: 50%;
+  background-color: var(--cap-top);
+  border: 2px solid var(--cap-border);
+  border-bottom: 1.5px solid var(--cap-border);
+  border-radius: 16px 16px 0 0;
+  box-sizing: border-box;
+}
+
+.dropped-capsule-bottom {
+  position: relative;
+  height: 50%;
+  background-color: var(--cap-bottom);
+  border: 2px solid var(--cap-border);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  box-sizing: border-box;
+}
+
+.machine-bottom {
+  width: 220px;
+  height: 16px;
+  background-color: #eba6b5;
+  border: 3px solid #d995a4;
+  border-radius: 9999px;
+  margin-top: -4px;
+}
+
+/* =========================================
+   JSアニメーション（回転・混ぜ・ポップ）
+========================================= */
+.handle-wrapper.is-turning {
+  animation: handle-turn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes handle-turn {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.capsule.is-mixing {
+  animation: capsule-mix 0.32s ease-in-out infinite;
+}
+
+@keyframes capsule-mix {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-10px, -16px) rotate(-35deg); }
+  50% { transform: translate(11px, -8px) rotate(30deg); }
+  75% { transform: translate(-7px, 8px) rotate(-20deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* =========================================
+   Showページ：右側のお題カード＆下部エリア（比率 3）
+========================================= */
+.show-right-panel {
+  position: relative;
+  flex: 3;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gacha-controls {
+  margin-bottom: 12px;
+}
+
+.spin-btn {
+  background-color: #f49cb0;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: bold;
+  padding: 12px 38px;
+  border: 3px solid #d97e93;
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #d97e93;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.spin-btn:hover:not(:disabled) {
+  background-color: #f78da5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #d97e93;
+}
+
+.spin-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d97e93;
+}
+
+.spin-btn:disabled {
+  background-color: #e0c5cb;
+  border-color: #c4a7ae;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.result-box {
+  max-width: 500px;
+  width: 100%;
+  min-height: 220px;
+  margin-top: 130px;
+  background-color: #fff8fa;
+  border: 2.5px solid #dfb5ab;
+  border-radius: 64px;
+  padding: 26px 32px;
+  box-sizing: border-box;
+  box-shadow: 0 6px 16px rgba(223, 181, 171, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.result-box.is-popped {
+  animation: result-pop 1.7s cubic-bezier(0.22, 1.25, 0.36, 1);
+  box-shadow: 0 12px 24px rgba(217, 149, 164, 0.32);
+}
+
+@keyframes result-pop {
+  0% { transform: scale(0.95) translateY(6px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.result-label {
+  background-color: #e4f7fb;
+  color: #4a5568;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 6px 24px;
+  border-radius: 9999px;
+  margin: 0 0 16px 0;
+}
+
+.result-text {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #6d584c;
+  line-height: 1.45;
+  margin: 0 0 10px 0;
+  min-height: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-status {
+  font-size: 0.92rem;
+  color: #8c7365;
+  margin: 0;
+}
+
+.again-btn {
+  margin-top: 16px;
+  background-color: #fff8fa;
+  color: #6d584c;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 8px 26px;
+  border: 2px solid #dfb5ab;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.again-btn:hover {
+  background-color: #ffeff3;
+  transform: translateY(-1px);
+}
+
+.show-bottom-area {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin-top: auto;
+  padding-bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 64px;
+}
+
+.capsule-reveal-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 6;
+}
+
+/* ランダムカラー対応カプセル（落ちてくるカプセル・移動するカプセル共通） */
+.travel-capsule {
+  --cap-top: #ffc7d4;
+  --cap-bottom: #ffffff;
+  --cap-border: #8c6d75;
+  position: absolute;
+  left: -240px;
+  bottom: 18px;
+  width: 56px;
+  height: 56px;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.8) rotate(-14deg);
+  transition:
+    transform 2.8s cubic-bezier(0.22, 1.18, 0.36, 1),
+    opacity 0.5s ease;
+  filter: drop-shadow(0 6px 10px rgba(109, 88, 76, 0.2));
+}
+
+.travel-capsule.is-traveling {
+  opacity: 1;
+  transform: translate3d(330px, -6px, 40px) scale(1.38) rotate(8deg);
+}
+
+.travel-capsule.cap-color-pink,
+.dropped-capsule.cap-color-pink {
+  --cap-top: #ffc7d4;
+  --cap-bottom: #ffffff;
+  --cap-border: #8c6d75;
+}
+
+.travel-capsule.cap-color-blue,
+.dropped-capsule.cap-color-blue {
+  --cap-top: #bde6f8;
+  --cap-bottom: #ffffff;
+  --cap-border: #6c8a9e;
+}
+
+.travel-capsule.cap-color-purple,
+.dropped-capsule.cap-color-purple {
+  --cap-top: #e3cffc;
+  --cap-bottom: #ffffff;
+  --cap-border: #8573a6;
+}
+
+.travel-capsule.cap-color-yellow,
+.dropped-capsule.cap-color-yellow {
+  --cap-top: #fff0b3;
+  --cap-bottom: #ffffff;
+  --cap-border: #9c8a56;
+}
+
+.travel-capsule.cap-color-mint,
+.dropped-capsule.cap-color-mint {
+  --cap-top: #bfeede;
+  --cap-bottom: #ffffff;
+  --cap-border: #5f8f7e;
+}
+
+ .travel-cap-top {
+  width: 56px;
+  height: 28px;
+  background-color: var(--cap-top);
+  border: 2.5px solid var(--cap-border);
+  border-bottom: 2px solid var(--cap-border);
+  border-radius: 28px 28px 4px 4px;
+  box-sizing: border-box;
+  transform-origin: bottom left;
+  transition: transform 0.95s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.travel-cap-bottom {
+  width: 56px;
+  height: 28px;
+  background-color: var(--cap-bottom);
+  border: 2.5px solid var(--cap-border);
+  border-top: none;
+  border-radius: 4px 4px 28px 28px;
+  box-sizing: border-box;
+  transition: transform 0.95s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.travel-capsule.is-opened .travel-cap-top {
+  transform: translate(-12px, -8px) rotate(-46deg);
+}
+
+.travel-capsule.is-opened .travel-cap-bottom {
+  transform: translate(6px, 6px) rotate(14deg);
+}
+
+.cloud-dot {
+  position: absolute;
+  background-color: #fff8fa;
+  border: 2px solid #dfb5ab;
+  border-radius: 9999px;
+  opacity: 0;
+  transform: scale(0.3) translateY(8px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.9s cubic-bezier(0.25, 1.2, 0.5, 1);
+  box-shadow: 0 3px 8px rgba(223, 181, 171, 0.22);
+}
+
+.cloud-dot.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.cloud-dot-sm {
+  left: 175px;
+  bottom: 52px;
+  width: 24px;
+  height: 15px;
+}
+
+.cloud-dot-md {
+  left: 210px;
+  bottom: 76px;
+  width: 44px;
+  height: 28px;
+}
+
+.mini-heart-purple-br {
+  position: absolute;
+  right: 8px;
+  bottom: 34px;
+  font-size: 0.95rem;
+  color: #d8b4fe;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.back-link {
+  position: relative;
+  z-index: 2;
+  color: #4a5568;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 4px 2px;
+  border-bottom: 2px dotted #4a5568;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.back-link:hover {
+  opacity: 0.75;
+}
+
+/* =========================================
+   レスポンシブ対応
+========================================= */
+@media (max-width: 900px) {
+  .show-main-content {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .gacha-stage {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .gacha-machine {
+    transform: scale(1);
+    margin-bottom: 18px;
+  }
+
+  .heart-pink-tr,
+  .ribbon-pink-tr,
+  .star-pink-br {
+    display: none;
+  }
+
+  .show-bottom-area {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .bg-sparkle-2,
+  .bg-star-3 {
+    display: none;
+  }
+
+  .bg-deco {
+    opacity: 0.55;
+  }
+
+  .gacha-main-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .category-list {
+    width: 100%;
+  }
+
+  .speech-bubble,
+  .gacha-mini-stage,
+  .gacha-image {
+    margin-right: 0;
+    margin-left: 0;
+  }
+}

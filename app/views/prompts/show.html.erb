@@ -1,0 +1,173 @@
+<div
+  class="gacha-page show-page"
+  id="gacha-machine"
+  data-prompts="<%= @prompts.to_json %>"
+  data-category="<%= @category_name %>"
+>
+  <header class="gacha-header">
+    <h1 class="gacha-title">お題ガチャ</h1>
+    <p class="gacha-subtitle">
+      ハンドルを回して、お題をゲットしよう！
+    </p>
+  </header>
+
+  <div class="bg-deco-layer" aria-hidden="true">
+    <span class="bg-deco bg-star-1">★</span>
+    <span class="bg-deco bg-heart-1">♥</span>
+    <span class="bg-deco bg-sparkle-1">✦</span>
+    <span class="bg-deco bg-heart-2">♥</span>
+    <span class="bg-deco bg-star-2">★</span>
+    <span class="bg-deco bg-heart-3">♥</span>
+    <span class="bg-deco bg-sparkle-2">✦</span>
+    <span class="bg-deco bg-star-3">★</span>
+    <span class="bg-deco bg-heart-4">♥</span>
+    <span class="bg-deco bg-sparkle-3">✦</span>
+    <span class="bg-deco bg-star-4">★</span>
+    <span class="bg-deco bg-heart-5">♥</span>
+    <span class="bg-deco bg-star-5">★</span>
+    <span class="bg-deco bg-heart-6">♥</span>
+    <span class="bg-deco bg-sparkle-4">✦</span>
+    <span class="bg-deco bg-heart-7">♥</span>
+  </div>
+
+  <div class="show-main-content">
+    <!-- 左側：ガチャ本体＋周囲の飾り＋回すボタン -->
+    <div class="gacha-stage">
+      <!-- 飾り -->
+      <div class="gacha-decoration sparkle-yellow-tl">✦</div>
+      <div class="gacha-decoration star-pink-ml">★</div>
+      <div class="gacha-decoration sparkle-yellow-bl">✦</div>
+      <div class="gacha-decoration heart-pink-tr">♥</div>
+      <div class="gacha-decoration ribbon-pink-tr">／／</div>
+      <div class="gacha-decoration star-pink-br">★</div>
+
+      <!-- ガチャ本体 -->
+      <div class="gacha-machine">
+        <!-- 上部のつまみ -->
+        <div class="machine-knob"></div>
+        <div class="machine-lid"></div>
+
+        <!-- 透明ドーム -->
+        <div class="dome" id="gacha-dome">
+          <div class="dome-highlight"></div>
+
+          <!-- カプセル -->
+          <div class="capsule c1"><span></span></div>
+          <div class="capsule c2"><span></span></div>
+          <div class="capsule c3"><span></span></div>
+          <div class="capsule c4"><span></span></div>
+          <div class="capsule c5"><span></span></div>
+          <div class="capsule c6"><span></span></div>
+          <div class="capsule c7"><span></span></div>
+          <div class="capsule c8"><span></span></div>
+          <div class="capsule c9"><span></span></div>
+          <div class="capsule c10"><span></span></div>
+          <div class="capsule c11"><span></span></div>
+        </div>
+
+        <!-- ドームと本体の境目 -->
+        <div class="collar"></div>
+
+       <!-- 本体 -->
+        <div class="base-body" id="gacha-body">
+          <svg
+            class="base-trapezoid-bg"
+            viewBox="0 0 220 138"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 24,3
+                 L 196,3
+                 Q 203,3 204.5,10
+                 L 216.5,127
+                 Q 217.5,135 209.5,135
+                 L 10.5,135
+                 Q 2.5,135 3.5,127
+                 L 15.5,10
+                 Q 17,3 24,3 Z"
+              fill="#f7c3ce"
+              stroke="#d995a4"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <div class="base-decoration">
+            <span>GACHA</span>
+          </div>
+
+          <!-- ハンドル -->
+          <button
+            type="button"
+            class="handle-wrapper"
+            id="gacha-handle"
+            aria-label="ガチャを回す"
+          >
+            <span class="handle-bar"></span>
+            <span class="handle-circle"></span>
+          </button>
+
+          <!-- カプセル取り出し口 -->
+          <div class="exit-slot">
+            <div class="dropped-capsule" id="gacha-dropped">
+              <div class="dropped-capsule-top"></div>
+              <div class="dropped-capsule-bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本体の下部 -->
+        <div class="machine-bottom"></div>
+      </div>
+
+      <!-- 操作ボタン -->
+      <div class="gacha-controls">
+        <button
+          type="button"
+          class="spin-btn"
+          id="gacha-spin"
+        >
+          ガチャを回す！
+        </button>
+      </div>
+    </div>
+
+    <!-- 右側：結果カード＋下に飛んで開くカプセル＆雲2つ＋戻りリンク -->
+    <div class="show-right-panel">
+      <div class="result-box" id="gacha-result">
+        <p class="result-label">今回のお題は・・？</p>
+        <p class="result-text" id="gacha-prompt-text">
+          ハンドルを回してね！
+        </p>
+        <p class="result-status" id="gacha-status">
+          いつでも回せるよ！
+        </p>
+
+        <button
+          type="button"
+          class="again-btn"
+          id="gacha-again"
+          hidden
+        >
+          もう一回回す
+        </button>
+      </div>
+
+      <div class="show-bottom-area">
+        <!-- カプセルが右下へ移動してゆっくり開き、雲2つが段階的に出る演出エリア -->
+        <div class="capsule-reveal-wrap" id="gacha-reveal-wrap" aria-hidden="true">
+          <div class="travel-capsule" id="gacha-travel-capsule">
+            <div class="travel-cap-top"></div>
+            <div class="travel-cap-bottom"></div>
+          </div>
+          <div class="cloud-dot cloud-dot-sm" id="gacha-cloud-sm"></div>
+          <div class="cloud-dot cloud-dot-md" id="gacha-cloud-md"></div>
+        </div>
+
+        <span class="mini-heart-purple-br" aria-hidden="true">♥</span>
+        <%= link_to "＜　カテゴリー選択に戻る", prompts_path, class: "back-link" %>
+      </div>
+    </div>
+  </div>
+</div>

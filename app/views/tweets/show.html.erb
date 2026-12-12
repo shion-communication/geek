@@ -1,0 +1,19 @@
+<h1>投稿詳細</h1>
+
+<p>
+  <strong>投稿内容：</strong>
+  <%= @tweet.title %>
+  <%= @tweet.body %>
+  <%= @tweet.name %>
+</p>
+
+<%= link_to "編集する", edit_tweet_path(@tweet) %>
+<%= link_to "投稿一覧に戻る", tweets_path %>
+
+<%= button_to "削除する", tweet_path(@tweet),
+    method: :delete,
+    data: { turbo_confirm: "本当に削除しますか？" } %>
+
+<% @tweet.tags.each do |tag| %>
+    <span><%= tag.name %></span>
+<% end %>
