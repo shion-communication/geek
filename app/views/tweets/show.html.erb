@@ -1,19 +1,51 @@
-<h1>投稿詳細</h1>
 
-<p>
-  <strong>投稿内容：</strong>
-  <%= @tweet.title %>
-  <%= @tweet.body %>
-  <%= @tweet.name %>
-</p>
+<div class="post-detail-page">
 
-<%= link_to "編集する", edit_tweet_path(@tweet) %>
-<%= link_to "投稿一覧に戻る", tweets_path %>
+  <main class="post-detail-container">
 
-<%= button_to "削除する", tweet_path(@tweet),
-    method: :delete,
-    data: { turbo_confirm: "本当に削除しますか？" } %>
+    <div class="post-detail-heading">
+      <p>♡ HONNE TIME ♡</p>
+      <h1>投稿の詳細</h1>
+      <p>みんなの本音を大切に読んでみよう。</p>
+    </div>
 
-<% @tweet.tags.each do |tag| %>
-    <span><%= tag.name %></span>
-<% end %>
+    <div class="post-detail-card">
+
+      <div class="post-detail-label">♡ POST</div>
+
+      <h2><%= @tweet.title %></h2>
+
+      <div class="post-detail-divider"></div>
+
+      <p class="post-detail-body"><%= @tweet.body %></p>
+
+      <div class="post-detail-name">
+        投稿者：<%= @tweet.name %>
+      </div>
+
+      <% if @tweet.tags.any? %>
+        <div class="post-detail-tags">
+          <% @tweet.tags.each do |tag| %>
+            <span>#<%= tag.name %></span>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="post-detail-actions">
+        <%= link_to "投稿を編集する", edit_tweet_path(@tweet),
+            class: "post-detail-edit" %>
+
+        <%= button_to "投稿を削除する", tweet_path(@tweet),
+            method: :delete,
+            data: { turbo_confirm: "本当に削除しますか？" },
+            class: "post-detail-delete" %>
+      </div>
+
+    </div>
+
+    <div class="post-detail-back">
+      <%= link_to "♡ 投稿一覧に戻る", list_tweets_path %>
+    </div>
+
+  </main>
+</div>

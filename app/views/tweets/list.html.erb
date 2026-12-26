@@ -1,0 +1,98 @@
+
+<div class="post-list-page">
+
+  
+  <main class="post-list-container">
+
+    <div class="post-list-heading">
+      <p>♡ HONNE TIME ♡</p>
+      <h1>おすすめの遊び方</h1>
+      <p>新たな発見があるかも...？？</p>
+    </div>
+
+    <div class="post-search-card">
+      <h2>投稿を検索する ♡</h2>
+
+      <%= form_with url: list_tweets_path, method: :get, local: true do %>
+        <%= text_field_tag :search, params[:search],
+            placeholder: "キーワードを入力..." %>
+        <%= submit_tag "検索する ♡" %>
+      <% end %>
+    </div>
+
+<!-- タグ検索 -->
+<div class="post-tag-search">
+  <h2>タグから探す ♡</h2>
+
+  <%= form_with url: list_tweets_path, method: :get, local: true do %>
+    <div class="post-tag-options">
+      <% @tags.each do |tag| %>
+        <label>
+          <%= check_box_tag "tag_ids[#{tag.name}]", "1",
+              params.dig(:tag_ids, tag.name) == "1" %>
+          #<%= tag.name %>
+        </label>
+      <% end %>
+    </div>
+
+    <%= submit_tag "タグで検索する ♡" %>
+  <% end %>
+</div>
+
+<!-- タグ追加 -->
+<div class="post-tag-add">
+  <h2>新しいタグを追加 ♡</h2>
+
+  <%= form_with url: list_tweets_path, method: :get, local: true do %>
+    <%= text_field_tag :tag, nil, placeholder: "追加したいタグを入力" %>
+    <%= submit_tag "タグを追加する" %>
+  <% end %>
+</div>
+
+
+    <div class="post-list-actions">
+      <%= link_to "＋ 新しい投稿をする", new_tweet_path,
+          class: "new-post-button" %>
+    </div>
+
+    <div class="post-cards">
+      <% @tweets.each do |tweet| %>
+        <div class="post-card">
+          <h2><%= tweet.title %></h2>
+
+          <p class="post-card-body"><%= tweet.body %></p>
+
+          <p class="post-card-name">
+            ♡ <%= tweet.name %>
+          </p>
+
+<% if tweet.tags.any? %>
+  <div class="post-card-tags">
+    <% tweet.tags.each do |tag| %>
+      <span>#<%= tag.name %></span>
+    <% end %>
+  </div>
+<% end %>
+
+
+          <div class="post-card-links">
+            <%= link_to "詳細を見る", tweet_path(tweet) %>
+            <%= link_to "編集", edit_tweet_path(tweet) %>
+            <%= button_to "削除", tweet_path(tweet),
+                method: :delete,
+                data: { turbo_confirm: "本当に削除しますか？" } %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @tweets.empty? %>
+        <p class="no-post-message">まだ投稿がありません ♡</p>
+      <% end %>
+    </div>
+
+    <div class="post-list-back">
+      <%= link_to "トップページに戻る ♡", tweets_path %>
+    </div>
+
+  </main>
+</div>

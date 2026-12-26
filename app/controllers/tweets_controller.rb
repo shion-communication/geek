@@ -25,6 +25,40 @@ class TweetsController < ApplicationController
     end
   end
 
+ # 投稿一覧ページ
+def list
+  @tweets = Tweet.all
+  @tags = Tag.all
+
+  # キーワード検索
+  if params[:search].present?
+    word = "%#{params[:search]}%"
+    @tweets = @tweets.where(
+      "body LIKE ? OR title LIKE ? OR name LIKE ?",
+      word, word, word
+    )
+  end
+
+  # タグ検索
+  if params[:tag_ids].present?
+    selected_tags = params[:tag_ids]
+      .select { |key, value| value == "1" }
+      .keys
+
+    if selected_tags.any?
+      @tweets = @tweets.joins(:tags)
+                       .where(tags: { name: selected_tags })
+                       .distinct
+    end
+  end
+
+  # タグ追加
+  if params[:tag].present?
+    Tag.find_or_create_by(name: params[:tag].strip)
+    redirect_to list_tweets_path
+    return
+  end
+end
   # 新規投稿フォーム
   def new
     @tweet = Tweet.new

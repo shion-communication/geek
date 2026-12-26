@@ -7,14 +7,14 @@ class PerfumesController < ApplicationController
   end
 
   def show
-    @perfume = Perfume.find_by(id: params[:id])
+  @perfume = Perfume.find(params[:id])
 
-    scores = {
-      "ゆったり対話タイプ" => 0,
-      "質問きっかけタイプ" => 0,
-      "共同体験タイプ" => 0,
-      "お酒が会話の後押しタイプ" => 0
-    }
+  scores = {
+    "ゆったり対話タイプ" => 0,
+    "質問きっかけタイプ" => 0,
+    "共同体験タイプ" => 0,
+    "お酒が会話の後押しタイプ" => 0
+  }
 
     # Q1
     if ["1", "2"].include?(@perfume.question1)

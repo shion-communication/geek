@@ -71,3 +71,5 @@ group :production do
 end
 
 gem "sqlite3", "~> 2.10"
+
+gem 'devise'

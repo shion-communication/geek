@@ -1,83 +1,152 @@
-<%= form_with model: @perfume do |f| %>
 
-  <h2>Q1. お酒を飲んでいるときと飲んでいないときでは、本音の話しやすさに違いを感じますか？</h2>
+<div class="diagnosis-form-page">
 
-  <%= f.radio_button :q1, "1" %>
-  <%= f.label :q1_1, "お酒を飲んでいるときの方が話しやすい" %><br>
+  <div class="diagnosis-form-header">
+    <h1>♡ HONNE TIME ♡</h1>
+    <p>COMMUNICATION DIAGNOSIS</p>
+  </div>
 
-  <%= f.radio_button :q1, "2" %>
-  <%= f.label :q1_2, "どちらかといえばお酒を飲んでいるときの方が話しやすい" %><br>
+  <div class="diagnosis-form-intro">
+    <h2>本音の話しやすさ診断</h2>
+    <p>あなたに当てはまるものを選んでね！</p>
+  </div>
 
-  <%= f.radio_button :q1, "3" %>
-  <%= f.label :q1_3, "どちらもあまり変わらない" %><br>
+  <%= form_with model: @perfume do |f| %>
 
-  <%= f.radio_button :q1, "4" %>
-  <%= f.label :q1_4, "お酒を飲んでいないときの方が話しやすい" %><br>
+    <div class="question-progress">
+      <p id="question-count">QUESTION 1 / 5</p>
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+    </div>
 
+    <!-- Q1 -->
+    <div class="question-step active">
+      <div class="question-card">
+        <h3>Q1. お酒を飲んでいるときと飲んでいないときでは、本音の話しやすさに違いを感じますか？</h3>
 
-  <h2>Q2. お酒を飲まずに友人と集まったとき、普段より深い話をすることはありますか？</h2>
+        <label class="answer-option"><%= f.radio_button :question1, "1", required: true %> お酒を飲んでいるときの方が話しやすい</label>
+        <label class="answer-option"><%= f.radio_button :question1, "2" %> どちらかといえばお酒を飲んでいるときの方が話しやすい</label>
+        <label class="answer-option"><%= f.radio_button :question1, "3" %> どちらもあまり変わらない</label>
+        <label class="answer-option"><%= f.radio_button :question1, "4" %> お酒を飲んでいないときの方が話しやすい</label>
+      </div>
+    </div>
 
-  <%= f.radio_button :q2, "1" %>
-  <%= f.label :q2_1, "よくある" %><br>
+    <!-- Q2 -->
+    <div class="question-step">
+      <div class="question-card">
+        <h3>Q2. お酒を飲まずに友人と集まったとき、普段より深い話をすることはありますか？</h3>
 
-  <%= f.radio_button :q2, "2" %>
-  <%= f.label :q2_2, "ときどきある" %><br>
+        <label class="answer-option"><%= f.radio_button :question2, "1", required: true %> よくある</label>
+        <label class="answer-option"><%= f.radio_button :question2, "2" %> ときどきある</label>
+        <label class="answer-option"><%= f.radio_button :question2, "3" %> あまりない</label>
+        <label class="answer-option"><%= f.radio_button :question2, "4" %> ほとんどない</label>
+      </div>
+    </div>
 
-  <%= f.radio_button :q2, "3" %>
-  <%= f.label :q2_3, "あまりない" %><br>
+    <!-- Q3 -->
+    <div class="question-step">
+      <div class="question-card">
+        <h3>Q3. 友人と本音で話すとき、どのような状況が一番話しやすいですか？</h3>
 
-  <%= f.radio_button :q2, "4" %>
-  <%= f.label :q2_4, "ほとんどない" %><br>
+        <label class="answer-option"><%= f.radio_button :question3, "1", required: true %> 2人きりで落ち着いて話すとき</label>
+        <label class="answer-option"><%= f.radio_button :question3, "2" %> 食事やゲームなど、何かをしながら話すとき</label>
+        <label class="answer-option"><%= f.radio_button :question3, "3" %> 質問や心理テストなど、話題が用意されているとき</label>
+        <label class="answer-option"><%= f.radio_button :question3, "4" %> お酒を飲みながら話すとき</label>
+      </div>
+    </div>
 
+    <!-- Q4 -->
+    <div class="question-step">
+      <div class="question-card">
+        <h3>Q4. 友人と遊ぶとき、飲み会以外の過ごし方をどのくらい思いつきますか？</h3>
 
-  <h2>Q3. 友人と本音で話すとき、どのような状況が一番話しやすいですか？</h2>
+        <label class="answer-option"><%= f.radio_button :question4, "1", required: true %> たくさん思いつく</label>
+        <label class="answer-option"><%= f.radio_button :question4, "2" %> いくつか思いつく</label>
+        <label class="answer-option"><%= f.radio_button :question4, "3" %> あまり思いつかない</label>
+        <label class="answer-option"><%= f.radio_button :question4, "4" %> 飲み会以外の選択肢はあまり考えたことがない</label>
+      </div>
+    </div>
 
-  <%= f.radio_button :q3, "1" %>
-  <%= f.label :q3_1, "2人きりで落ち着いて話すとき" %><br>
+    <!-- Q5 -->
+    <div class="question-step">
+      <div class="question-card">
+        <h3>Q5. 飲み会以外で友人と集まる場合、困ることはありますか？</h3>
 
-  <%= f.radio_button :q3, "2" %>
-  <%= f.label :q3_2, "食事やゲームなど、何かをしながら話すとき" %><br>
+        <label class="answer-option"><%= f.radio_button :question5, "1", required: true %> 会話の話題が見つからない</label>
+        <label class="answer-option"><%= f.radio_button :question5, "2" %> 本音を話すきっかけがない</label>
+        <label class="answer-option"><%= f.radio_button :question5, "3" %> 何をして遊べばよいかわからない</label>
+        <label class="answer-option"><%= f.radio_button :question5, "4" %> 特に困ることはない</label>
+        <label class="answer-option"><%= f.radio_button :question5, "5" %> 飲み会以外ではあまり集まらない</label>
+      </div>
+    </div>
 
-  <%= f.radio_button :q3, "3" %>
-  <%= f.label :q3_3, "質問や心理テストなど、話題が用意されているとき" %><br>
+    <div class="question-navigation">
+      <button type="button" id="prev-question" disabled>戻る</button>
+      <button type="button" id="next-question">次へ ♡</button>
+      <%= f.submit "診断結果を見る ♡", id: "submit-diagnosis", style: "display:none;" %>
+    </div>
 
-  <%= f.radio_button :q3, "4" %>
-  <%= f.label :q3_4, "お酒を飲みながら話すとき" %><br>
+  <% end %>
+</div>
 
+<script>
+  (() => {
+    const setupDiagnosis = () => {
+      const page = document.querySelector(".diagnosis-form-page");
+      if (!page || page.dataset.initialized === "true") return;
+      page.dataset.initialized = "true";
 
-  <h2>Q4. 友人と遊ぶとき、飲み会以外の過ごし方をどのくらい思いつきますか？</h2>
+      const steps = page.querySelectorAll(".question-step");
+      const count = page.querySelector("#question-count");
+      const fill = page.querySelector("#progress-fill");
+      const prev = page.querySelector("#prev-question");
+      const next = page.querySelector("#next-question");
+      const submit = page.querySelector("#submit-diagnosis");
 
-  <%= f.radio_button :q4, "1" %>
-  <%= f.label :q4_1, "たくさん思いつく" %><br>
+      let current = 0;
 
-  <%= f.radio_button :q4, "2" %>
-  <%= f.label :q4_2, "いくつか思いつく" %><br>
+      const showQuestion = () => {
+        steps.forEach((step, index) => {
+          step.classList.toggle("active", index === current);
+        });
 
-  <%= f.radio_button :q4, "3" %>
-  <%= f.label :q4_3, "あまり思いつかない" %><br>
+        count.textContent = `QUESTION ${current + 1} / ${steps.length}`;
+        fill.style.width = `${((current + 1) / steps.length) * 100}%`;
 
-  <%= f.radio_button :q4, "4" %>
-  <%= f.label :q4_4, "飲み会以外の選択肢はあまり考えたことがない" %><br>
+        prev.disabled = current === 0;
+        next.style.display = current === steps.length - 1 ? "none" : "inline-block";
+        submit.style.display = current === steps.length - 1 ? "inline-block" : "none";
+      };
 
+      next.addEventListener("click", () => {
+        const selected = steps[current].querySelector('input[type="radio"]:checked');
 
-  <h2>Q5. 飲み会以外で友人と集まる場合、困ることはありますか？</h2>
+        if (!selected) {
+          alert("回答を1つ選んでね！");
+          return;
+        }
 
-  <%= f.radio_button :q5, "1" %>
-  <%= f.label :q5_1, "会話の話題が見つからない" %><br>
+        current++;
+        showQuestion();
+      });
 
-  <%= f.radio_button :q5, "2" %>
-  <%= f.label :q5_2, "本音を話すきっかけがない" %><br>
+      prev.addEventListener("click", () => {
+        if (current > 0) {
+          current--;
+          showQuestion();
+        }
+      });
 
-  <%= f.radio_button :q5, "3" %>
-  <%= f.label :q5_3, "何をして遊べばよいかわからない" %><br>
+      showQuestion();
+    };
 
-  <%= f.radio_button :q5, "4" %>
-  <%= f.label :q5_4, "特に困ることはない" %><br>
+    document.addEventListener("turbo:load", setupDiagnosis);
 
-  <%= f.radio_button :q5, "5" %>
-  <%= f.label :q5_5, "飲み会以外ではあまり集まらない" %><br>
-
-
-  <%= f.submit "診断する！" %>
-
-<% end %>
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setupDiagnosis);
+    } else {
+      setupDiagnosis();
+    }
+  })();
+</script>

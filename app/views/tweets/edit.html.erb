@@ -1,27 +1,55 @@
-<h1>投稿編集</h1>
 
-<%= form_with model: @tweet do |form| %>
-  
-  <div>
-    <%= form.label :title, "タイトル" %>
-    <%= form.text_area :title %>
-  </div>
+<div class="post-edit-page">
 
+  <main class="post-edit-container">
 
-  <div>
-    <%= form.label :body, "内容" %>
-    <%= form.text_area :body %>
-  </div>
+    <div class="post-edit-heading">
+      <p>♡ HONNE TIME ♡</p>
+      <h1>投稿を編集する</h1>
+      <p>投稿内容を変更してみよう！</p>
+    </div>
 
-  <div>
-    <%= form.label :name, "ユーザーネーム" %>
-    <%= form.text_area :name %>
-  </div>
+    <div class="post-edit-card">
 
-  <div>
-    <%= form.submit "更新する" %>
-  </div>
-<% end %>
+      <%= form_with model: @tweet, local: true do |f| %>
 
-<%= link_to "投稿詳細に戻る", tweet_path(@tweet) %>
-<%= link_to "編集せずに戻る", tweets_path %>
+        <div class="post-edit-field">
+          <%= f.label :title, "タイトル" %>
+          <%= f.text_field :title, placeholder: "タイトルを入力してください" %>
+        </div>
+
+        <div class="post-edit-field">
+          <%= f.label :body, "内容" %>
+          <%= f.text_area :body, placeholder: "あなたの本音を書いてみよう！" %>
+        </div>
+
+        <div class="post-edit-field">
+          <%= f.label :name, "ユーザーネーム" %>
+          <%= f.text_field :name, placeholder: "ユーザーネームを入力してください" %>
+        </div>
+
+        <div class="post-edit-field">
+          <p>タグを選択する ♡</p>
+          <div class="post-edit-tags">
+            <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+              <div class="post-edit-tag">
+                <%= tag.label do %>
+                  <%= tag.check_box %>
+                  <%= tag.text %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="post-edit-actions">
+          <%= f.submit "変更を保存する ♡", class: "post-edit-submit" %>
+          <%= link_to "キャンセル", tweet_path(@tweet), class: "post-edit-cancel" %>
+        </div>
+
+      <% end %>
+
+    </div>
+
+  </main>
+</div>

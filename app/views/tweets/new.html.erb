@@ -1,42 +1,75 @@
 
+<div class="new-post-page">
 
-<h1>（自分の題名）</h1>
-<h3>新規投稿ページ</h3>
+  <main class="new-post-container">
 
-<%= form_with model: @tweet do |f| %>
-
-
-
-  <!-- string型：自由記述の入力フォーム -->
-  <div class="field">
-    <%= f.label :title, "タイトル" %>
-    <%= f.text_field :title, size: 30 %>
-  </div>
+    
+<div class="new-post-heading">
+  <p>♡ HONNE TIME ♡</p>
+  <h1>新しい投稿をする</h1>
+  <p>友人との楽しい過ごし方や会話のアイデアをシェアしよう！</p>
+</div>
 
 
-  <!-- text型：複数行の自由記述フォーム -->
-  <div class="field">
-    <%= f.label :body, "内容" %>
-    <%= f.text_area :body, size: "30x2" %>
-  </div>
+    <div class="new-post-card">
 
-   <!-- string型：自由記述の入力フォーム -->
-  <div class="field">
-    <%= f.label :name, "ユーザーネーム" %>
-    <%= f.text_field :name, size: 30 %>
-  </div>
-<div class='form-group'>
-        <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
-            <div class='form-check'>
-                <%= tag.label class: 'form-check-label' do %>
-                    <%= tag.check_box class: 'form-check-input' %>
-                    <%= tag.text %>
-                <% end %>
-            </div>
+      <%= form_with model: @tweet, local: true do |f| %>
+
+        <% if @tweet.errors.any? %>
+          <div class="new-post-errors">
+            <p>入力内容を確認してね。</p>
+            <% @tweet.errors.full_messages.each do |message| %>
+              <p><%= message %></p>
+            <% end %>
+          </div>
         <% end %>
-    </div>
- 
-  <%= f.submit "投稿する" %>
-<% end %>
 
-<%= link_to "一覧に戻る", tweets_path %>
+        <div class="new-post-field">
+          <%= f.label :title, "投稿タイトル" %>
+          <%= f.text_field :title, placeholder: "タイトルを入力してね ♡" %>
+        </div>
+
+        <div class="new-post-field">
+          <%= f.label :body, "おすすめポイント" %>
+          <%= f.text_area :body, placeholder: "友人と楽しんだ遊びや、おすすめの過ごし方を紹介してみよう！" %>
+        </div>
+
+        <div class="new-post-field">
+          <%= f.label :name, "ユーザーネーム" %>
+          <%= f.text_field :name, placeholder: "ニックネームを入力してね" %>
+        </div>
+
+        <div class="new-post-field">
+          <p class="new-post-label">投稿に合うタグを選ぼう ♡</p>
+
+          <div class="new-post-tags">
+            <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+              <div class="new-post-tag">
+                <%= tag.label do %>
+                  <%= tag.check_box %>
+                  <%= tag.text %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="new-post-actions">
+          <button type="submit" class="new-post-submit">
+            投稿する ♡
+          </button>
+
+          <%= link_to "キャンセル", list_tweets_path,
+              class: "new-post-cancel" %>
+        </div>
+
+      <% end %>
+
+    </div>
+
+    <div class="new-post-message">
+  <p>♡ みんなのアイデアで、もっと楽しい時間を ♡</p>
+</div>
+
+  </main>
+</div>

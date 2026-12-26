@@ -8,3 +8,1634 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+
+
+/* 3つのメインコンテンツ */
+.main-features {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+/* 診断：一番大きく */
+.feature-diagnosis {
+  background-color: #f9cfe0;
+  border-radius: 25px;
+  min-height: 300px;
+  padding: 50px 45px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.feature-text h2 {
+  color: #a85e82;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.feature-text p {
+  color: #987b8a;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.feature-text a {
+  display: inline-block;
+  background-color: #fffafd;
+  color: #b46e8e;
+  padding: 16px 50px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* 下の2つを横並び */
+.feature-sub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* お題ガチャ */
+.feature-gacha,
+.feature-posts {
+  border-radius: 20px;
+  padding: 25px 30px;
+  min-height: 155px;
+  box-sizing: border-box;
+}
+
+.feature-gacha {
+  background-color: #fff0d8;
+}
+
+.feature-gacha h3 {
+  color: #b68a50;
+}
+
+/* 投稿一覧 */
+.feature-posts {
+  background-color: #e1ebff;
+}
+
+.feature-posts h3 {
+  color: #6689bb;
+}
+
+/* 説明文 */
+.feature-gacha p,
+.feature-posts p {
+  font-size: 13px;
+  color: #987b8a;
+  line-height: 1.6;
+}
+
+/* ボタン */
+.feature-gacha a,
+.feature-posts a {
+  display: block;
+  background-color: #fffafd;
+  border-radius: 25px;
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.feature-gacha a {
+  color: #b68a50;
+}
+
+.feature-posts a {
+  color: #6689bb;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+  .feature-diagnosis {
+    min-height: 230px;
+    padding: 30px 25px;
+  }
+
+  .feature-text h2 {
+    font-size: 23px;
+  }
+
+  .feature-sub {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ヘッダー */
+.site-header {
+  width: 100%;
+  height: 90px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 80px;
+  background-color: #fffafd;
+  border-bottom: 1px solid #f5e4ec;
+}
+
+.site-logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #bd7898;
+}
+
+.header-login a {
+  display: inline-block;
+  padding: 12px 35px;
+  border: 2px solid #d99ab6;
+  border-radius: 30px;
+  color: #bd7898;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.header-login a:hover {
+  background-color: #f9e5ee;
+}
+
+
+
+/* ===== HONNE TIME 診断トップページ ===== */
+
+.diagnosis-home {
+  width: 100%;
+  min-height: 100vh;
+  background: #fffafd;
+  color: #71515e;
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+
+/* ヘッダー */
+.diagnosis-home .home-header {
+  width: 100%;
+  height: 90px;
+  padding: 0 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff7fb;
+  border-bottom: 2px solid #f8dce9;
+  box-sizing: border-box;
+}
+
+.diagnosis-home .home-logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #d783a8;
+  letter-spacing: 2px;
+}
+
+.diagnosis-home .home-login {
+  display: inline-block;
+  padding: 12px 30px;
+  border: 2px solid #dc8caf;
+  border-radius: 40px;
+  color: #cf7fa2;
+  text-decoration: none;
+}
+
+/* メインレイアウト */
+.diagnosis-home .diagnosis-main {
+  width: 1100px;
+  max-width: calc(100% - 60px);
+  min-height: 650px;
+  margin: 0 auto;
+  padding: 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 35px;
+  align-items: center;
+  box-sizing: border-box;
+  border-radius: 35px;
+  background: #ffe8ee;
+}
+
+/* 左側の文字 */
+.diagnosis-home .diagnosis-hero {
+  width: 100%;
+  min-width: 0;
+}
+
+.diagnosis-home .hero-label {
+  display: inline-block;
+  margin-bottom: 25px;
+  padding: 10px 18px;
+  border: 2px solid #e9a5b7;
+  border-radius: 30px;
+  color: #d985a1;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.diagnosis-home .diagnosis-hero h1 {
+  width: 100%;
+  margin: 0 0 25px;
+  color: #71515e;
+  font-size: 38px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  word-break: normal;
+}
+
+.diagnosis-home .hero-description {
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.diagnosis-home .hero-info {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background: #fffafa;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.diagnosis-home .hero-info h2 {
+  font-size: 18px;
+  color: #d77f9b;
+}
+
+.diagnosis-home .hero-info p {
+  font-size: 14px;
+}
+
+.diagnosis-home .hero-start {
+  display: inline-block;
+  margin: 0;
+  padding: 17px 40px;
+  border-radius: 40px;
+  background: #e994ad;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.diagnosis-home .hero-note {
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+/* 右側の飾り */
+.diagnosis-home .hero-decoration {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagnosis-home .decoration-circle {
+  width: 230px;
+  height: 230px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff8f5;
+  color: #e99ab0;
+  font-size: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagnosis-home .decoration-message {
+  position: absolute;
+  top: 25px;
+  right: 0;
+  padding: 18px;
+  background: white;
+  border-radius: 20px;
+  text-align: center;
+  transform: rotate(4deg);
+  box-shadow: 0 5px 15px #e9b6c5;
+}
+
+.diagnosis-home .decoration-message span {
+  color: #e58da7;
+  font-weight: bold;
+}
+
+.diagnosis-home .decoration-message p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.diagnosis-home .decoration-heart {
+  position: absolute;
+  bottom: 25px;
+  left: 10px;
+  color: #e58da7;
+  font-size: 45px;
+}
+
+.diagnosis-home .decoration-star {
+  position: absolute;
+  right: 10px;
+  bottom: 35px;
+  color: #e8b36e;
+  font-size: 40px;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+  .diagnosis-home .diagnosis-main {
+    max-width: calc(100% - 30px);
+    padding: 30px 20px;
+    grid-template-columns: 1fr;
+  }
+
+  .diagnosis-home .diagnosis-hero h1 {
+    font-size: 30px;
+  }
+
+  .diagnosis-home .hero-decoration {
+    height: 280px;
+  }
+}
+
+/* ===== 診断トップページ レイアウト修正 ===== */
+
+.diagnosis-main {
+  width: 1100px;
+  min-height: 650px;
+  margin: 65px auto;
+  padding: 75px 85px;
+  box-sizing: border-box;
+  border-radius: 35px;
+  background: #ffe8ee;
+
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 35px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.diagnosis-hero {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.diagnosis-hero .hero-label {
+  display: inline-block;
+  width: auto;
+  margin: 0 0 28px;
+  padding: 12px 25px;
+  border: 2px solid #e9a5b7;
+  border-radius: 30px;
+  color: #d985a1;
+  font-size: 13px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.diagnosis-hero h1 {
+  display: block;
+  width: 100%;
+  margin: 0 0 25px;
+  color: #71515e;
+  font-size: 42px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.diagnosis-hero .hero-description {
+  margin: 0 0 30px;
+  color: #826c75;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.diagnosis-hero .hero-info {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  margin: 0 0 30px;
+  padding: 20px 25px;
+  background: #fffafa;
+  border-radius: 18px;
+}
+
+.diagnosis-hero .hero-info h2 {
+  margin: 0 0 12px;
+  color: #d77f9b;
+  font-size: 18px;
+}
+
+.diagnosis-hero .hero-info p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.diagnosis-hero .hero-start {
+  display: inline-block;
+  margin: 0;
+  padding: 17px 55px;
+  border-radius: 40px;
+  background: #e994ad;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #d47d98;
+}
+
+.diagnosis-hero .hero-note {
+  margin-top: 20px;
+  color: #a27d8b;
+  font-size: 12px;
+}
+
+/* 右側の飾り */
+
+.hero-decoration {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.decoration-circle {
+  width: 250px;
+  height: 250px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff8f5;
+  color: #e99ab0;
+  font-size: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.decoration-message {
+  position: absolute;
+  top: 25px;
+  right: -5px;
+  padding: 18px 22px;
+  background: white;
+  border-radius: 20px;
+  text-align: center;
+  transform: rotate(4deg);
+  box-shadow: 0 5px 15px #e9b6c5;
+}
+
+.decoration-heart {
+  position: absolute;
+  bottom: 25px;
+  left: 15px;
+  color: #e58da7;
+  font-size: 45px;
+}
+
+.decoration-star {
+  position: absolute;
+  right: 15px;
+  bottom: 35px;
+  color: #e8b36e;
+  font-size: 40px;
+}
+
+
+/* ===== 診断質問ページ ===== */
+
+.diagnosis-form-page {
+  min-height: 100vh;
+  padding: 40px 20px 70px;
+  background: #fff8fb;
+  color: #71515e;
+  font-family: sans-serif;
+}
+
+.diagnosis-form-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.diagnosis-form-header h1 {
+  color: #d783a8;
+  font-size: 30px;
+  letter-spacing: 3px;
+}
+
+.diagnosis-form-header p {
+  color: #c58ba3;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.diagnosis-form-intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.diagnosis-form-intro h2 {
+  font-size: 28px;
+  color: #bd7898;
+}
+
+.diagnosis-form-intro p {
+  color: #987b8a;
+}
+
+.diagnosis-form-intro span {
+  display: inline-block;
+  padding: 8px 25px;
+  margin-top: 10px;
+  background: #fce5ef;
+  color: #c47798;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.diagnosis-form-page form {
+  width: 850px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.question-card {
+  padding: 30px 35px;
+  margin-bottom: 25px;
+  background: white;
+  border: 1px solid #f5dce7;
+  border-radius: 25px;
+  box-shadow: 0 5px 15px rgba(200, 140, 165, 0.08);
+}
+
+.question-card h3 {
+  margin: 0 0 22px;
+  color: #a96e8b;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.answer-option {
+  display: block;
+  padding: 13px 18px;
+  margin: 10px 0;
+  background: #fff7fa;
+  border: 1px solid #f3dce6;
+  border-radius: 12px;
+  color: #806775;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.answer-option:hover {
+  background: #fce8f0;
+}
+
+.answer-option input {
+  margin-right: 10px;
+  accent-color: #d783a8;
+}
+
+.diagnosis-submit {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.diagnosis-submit input {
+  padding: 18px 65px;
+  background: #d987ab;
+  border: none;
+  border-radius: 40px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #c47798;
+}
+
+.diagnosis-submit input:hover {
+  background: #c87599;
+}
+
+
+/* ===== 1問ずつ表示する設定 ===== */
+
+.question-step {
+  display: none;
+}
+
+.question-step.active {
+  display: block;
+}
+
+.question-progress {
+  width: 850px;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  text-align: center;
+  color: #c47798;
+  font-weight: bold;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 9px;
+  background: #f5dce7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  width: 20%;
+  height: 100%;
+  background: #d987ab;
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.question-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.question-navigation button,
+.question-navigation input[type="submit"] {
+  padding: 14px 35px;
+  border: none;
+  border-radius: 30px;
+  background: #d987ab;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.question-navigation button:disabled {
+  background: #d8cbd0;
+  cursor: not-allowed;
+}
+
+.question-navigation #prev-question {
+  background: #e9b6c9;
+}
+
+
+/* 診断結果ページ */
+
+.result-page {
+  min-height: 750px;
+  background: #fff7fa;
+  padding: 70px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.result-card {
+  width: 750px;
+  padding: 55px 65px;
+  background: white;
+  border: 2px solid #f4d4e1;
+  border-radius: 30px;
+  box-shadow: 0 8px 25px rgba(190, 130, 155, 0.12);
+  text-align: center;
+}
+
+.result-label {
+  color: #d987ab;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.result-card h1 {
+  color: #80566a;
+  font-size: 34px;
+  margin: 15px 0 35px;
+}
+
+.result-message {
+  color: #98768a;
+  font-size: 17px;
+}
+
+.result-type {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 20px 45px;
+  background: #fce8f0;
+  border-radius: 50px;
+  color: #bd6e91;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.result-description {
+  margin: 20px auto 30px;
+  padding: 25px;
+  max-width: 550px;
+  background: #fff8fb;
+  border-radius: 20px;
+  color: #775e6b;
+  font-size: 16px;
+  line-height: 2.2;
+}
+
+.result-note {
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.result-button {
+  display: block;
+  width: 250px;
+  margin: 0 auto 18px;
+  padding: 15px;
+  background: #d987ab;
+  border-radius: 30px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.result-back {
+  color: #bd7e9b;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+
+.result-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.result-button {
+  width: 250px;
+  box-sizing: border-box;
+}
+
+.result-back {
+  display: inline-block;
+  padding: 12px 20px;
+}
+
+
+/* 新規投稿ページ */
+
+.tweet-form-page {
+  min-height: 800px;
+  padding: 30px 60px 70px;
+  background: #fff7fa;
+}
+
+.tweet-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto 55px;
+}
+
+.tweet-form-logo {
+  color: #c47798;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.tweet-form-header span {
+  color: #d49ab2;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.tweet-form-container {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.tweet-form-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.tweet-form-heading p:first-child {
+  color: #d987ab;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.tweet-form-heading h1 {
+  color: #80566a;
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.tweet-form-heading p:last-child {
+  color: #98768a;
+  font-size: 15px;
+}
+
+.tweet-form-card {
+  padding: 45px 55px;
+  background: white;
+  border: 2px solid #f4dce6;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(190, 130, 155, 0.1);
+}
+
+.tweet-field {
+  margin-bottom: 28px;
+}
+
+.tweet-field > label,
+.tag-heading {
+  display: block;
+  margin-bottom: 12px;
+  color: #80566a;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.tweet-field input[type="text"],
+.tweet-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #edcfdd;
+  border-radius: 12px;
+  background: #fffafd;
+  color: #775e6b;
+  font-size: 15px;
+  outline: none;
+}
+
+.tweet-field textarea {
+  height: 160px;
+  resize: vertical;
+}
+
+.tweet-field input:focus,
+.tweet-field textarea:focus {
+  border-color: #d987ab;
+}
+
+.tweet-tag-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tweet-tag-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border: 1px solid #edcfdd;
+  border-radius: 25px;
+  background: #fff7fa;
+  color: #98768a;
+  cursor: pointer;
+}
+
+.tweet-tag-option input {
+  accent-color: #d987ab;
+}
+
+.tweet-form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.tweet-submit-button {
+  width: 260px;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  background: #d987ab;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tweet-cancel-button {
+  color: #bd7e9b;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+
+/* 投稿一覧ページ */
+.post-list-page {
+  min-height: 100vh;
+  background: #fff7fa;
+  padding-bottom: 60px;
+}
+
+.post-list-container {
+  width: 850px;
+  margin: 50px auto;
+}
+
+.post-list-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.post-list-heading > p:first-child {
+  color: #e58aaa;
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+.post-list-heading h1 {
+  color: #8e6174;
+  font-size: 32px;
+}
+
+.post-list-heading > p:last-child {
+  color: #a58b96;
+}
+
+.post-search-card {
+  background: white;
+  padding: 25px 35px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px #eacbd7;
+  margin-bottom: 25px;
+}
+
+.post-search-card h2 {
+  color: #b87591;
+  font-size: 20px;
+}
+
+.post-search-card input[type="text"] {
+  width: 75%;
+  padding: 13px;
+  border: 1px solid #efc8d8;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.post-search-card input[type="submit"] {
+  padding: 13px 20px;
+  background: #e99ab7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.post-list-actions {
+  text-align: right;
+  margin: 25px 0;
+}
+
+.new-post-button {
+  display: inline-block;
+  background: #e99ab7;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+}
+
+.post-card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px #f0d9e2;
+}
+
+.post-card h2 {
+  color: #a66e87;
+  font-size: 21px;
+}
+
+.post-card-body {
+  color: #66545d;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.post-card-name {
+  color: #d58ba7;
+  text-align: right;
+}
+
+.post-card-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.post-card-links a {
+  color: #cc7899;
+  text-decoration: none;
+}
+
+.post-card-links button {
+  background: #f4dce6;
+  color: #a66e87;
+  border: none;
+  padding: 7px 15px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.no-post-message {
+  text-align: center;
+  color: #b58b9c;
+  padding: 40px;
+}
+
+.post-list-back {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.post-list-back a {
+  color: #c77f9d;
+  text-decoration: none;
+}
+
+
+/* 投稿一覧ページ：ブルー系デザイン */
+.post-list-page {
+  background: #f1f7ff;
+}
+
+.post-list-heading > p:first-child {
+  color: #83a9d6;
+}
+
+.post-list-heading h1 {
+  color: #587ba8;
+}
+
+.post-list-heading > p:last-child {
+  color: #8298b5;
+}
+
+.post-search-card {
+  box-shadow: 0 4px 15px rgba(130, 169, 215, 0.18);
+}
+
+.post-search-card h2 {
+  color: #6d94c2;
+}
+
+.post-search-card input[type="text"] {
+  border: 1px solid #c5d9f0;
+}
+
+.post-search-card input[type="submit"] {
+  background: #91b6df;
+}
+
+.post-search-card input[type="submit"]:hover {
+  background: #719dce;
+}
+
+.new-post-button {
+  background: #91b6df;
+}
+
+.new-post-button:hover {
+  background: #719dce;
+}
+
+.post-card {
+  box-shadow: 0 4px 12px rgba(130, 169, 215, 0.18);
+}
+
+.post-card h2 {
+  color: #668bb9;
+}
+
+.post-card-body {
+  color: #53677f;
+}
+
+.post-card-name {
+  color: #83a9d6;
+}
+
+.post-card-links a {
+  color: #668fbd;
+}
+
+.post-card-links button {
+  background: #e0edfb;
+  color: #587ba8;
+}
+
+.no-post-message {
+  color: #8298b5;
+}
+
+.post-list-back a {
+  color: #668fbd;
+}
+
+/* 投稿一覧ページの上部の余白をなくす */
+.post-list-page {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.post-list-container {
+  margin-top: 0;
+}
+
+
+/* 投稿詳細ページ */
+.post-detail-page {
+  min-height: 100vh;
+  background: #f1f7ff;
+  padding: 50px 0;
+}
+
+.post-detail-container {
+  width: 750px;
+  margin: 0 auto;
+}
+
+.post-detail-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.post-detail-heading p:first-child {
+  color: #83a9d6;
+  letter-spacing: 3px;
+}
+
+.post-detail-heading h1 {
+  color: #587ba8;
+  font-size: 32px;
+}
+
+.post-detail-heading p:last-child {
+  color: #8298b5;
+}
+
+.post-detail-card {
+  background: white;
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: 0 5px 18px rgba(130, 169, 215, 0.2);
+}
+
+.post-detail-label {
+  color: #83a9d6;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.post-detail-card h2 {
+  color: #587ba8;
+  font-size: 25px;
+  margin-top: 20px;
+}
+
+.post-detail-divider {
+  height: 1px;
+  background: #dce9f8;
+  margin: 25px 0;
+}
+
+.post-detail-body {
+  color: #53677f;
+  line-height: 2;
+  min-height: 120px;
+  white-space: pre-wrap;
+}
+
+.post-detail-name {
+  text-align: right;
+  color: #83a9d6;
+  margin-top: 30px;
+}
+
+.post-detail-tags {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.post-detail-tags span {
+  background: #e0edfb;
+  color: #668bb9;
+  padding: 7px 15px;
+  border-radius: 20px;
+}
+
+.post-detail-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.post-detail-edit,
+.post-detail-delete {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 25px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.post-detail-edit {
+  background: #91b6df;
+  color: white;
+}
+
+.post-detail-delete {
+  background: #e0edfb;
+  color: #587ba8;
+}
+
+.post-detail-back {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.post-detail-back a {
+  color: #668fbd;
+  text-decoration: none;
+}
+
+
+/* 投稿編集ページ */
+.post-edit-page {
+  min-height: 100vh;
+  background: #f1f7ff;
+  padding: 50px 0;
+}
+
+.post-edit-container {
+  width: 750px;
+  margin: 0 auto;
+}
+
+.post-edit-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.post-edit-heading p:first-child {
+  color: #83a9d6;
+  letter-spacing: 3px;
+}
+
+.post-edit-heading h1 {
+  color: #587ba8;
+  font-size: 32px;
+}
+
+.post-edit-heading p:last-child {
+  color: #8298b5;
+}
+
+.post-edit-card {
+  background: white;
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: 0 5px 18px rgba(130, 169, 215, 0.2);
+}
+
+.post-edit-field {
+  margin-bottom: 25px;
+}
+
+.post-edit-field label,
+.post-edit-field > p {
+  display: block;
+  color: #668bb9;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.post-edit-field input[type="text"],
+.post-edit-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #c5d9f0;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #53677f;
+}
+
+.post-edit-field textarea {
+  height: 180px;
+  resize: vertical;
+}
+
+.post-edit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.post-edit-tag {
+  background: #eaf2fc;
+  padding: 9px 15px;
+  border-radius: 20px;
+  color: #668bb9;
+}
+
+.post-edit-tag label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.post-edit-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.post-edit-submit {
+  background: #91b6df;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.post-edit-cancel {
+  color: #668bb9;
+  text-decoration: none;
+}
+
+
+/* タグ検索・追加 */
+.post-tag-search,
+.post-tag-add {
+  background: white;
+  padding: 25px 35px;
+  border-radius: 20px;
+  margin: 25px 0;
+  box-shadow: 0 4px 15px rgba(130, 169, 215, 0.15);
+}
+
+.post-tag-search h2,
+.post-tag-add h2 {
+  color: #6d94c2;
+  font-size: 20px;
+}
+
+.post-tag-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.post-tag-options label {
+  background: #eaf2fc;
+  color: #668bb9;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.post-tag-search input[type="submit"],
+.post-tag-add input[type="submit"] {
+  background: #91b6df;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.post-tag-add input[type="text"] {
+  padding: 12px;
+  width: 65%;
+  border: 1px solid #c5d9f0;
+  border-radius: 10px;
+}
+
+
+/* 投稿カードのタグ表示 */
+.post-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.post-card-tags span {
+  display: inline-block;
+  background: #e0edfb;
+  color: #668bb9;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+
+.new-post-errors {
+  background: #fff1f1;
+  color: #b65d6a;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   新規投稿ページ
+========================= */
+
+.new-post-page {
+  min-height: 100vh;
+  background: #f1f7ff;
+  padding: 50px 0;
+}
+
+.new-post-container {
+  width: 750px;
+  margin: 0 auto;
+}
+
+.new-post-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.new-post-heading p:first-child {
+  color: #83a9d6;
+  letter-spacing: 3px;
+}
+
+.new-post-page .new-post-heading h1 {
+  color: #587ba8 !important;
+  font-size: 32px !important;
+}
+
+.new-post-heading p:last-child {
+  color: #8298b5;
+}
+
+.new-post-card {
+  background: white;
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: 0 5px 18px rgba(130, 169, 215, 0.2);
+}
+
+.new-post-field {
+  margin-bottom: 28px;
+}
+
+.new-post-field > label,
+.new-post-label {
+  display: block;
+  color: #668bb9;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.new-post-field input[type="text"],
+.new-post-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #c5d9f0;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #53677f;
+  outline: none;
+}
+
+.new-post-field input[type="text"]:focus,
+.new-post-field textarea:focus {
+  border-color: #91b6df;
+  box-shadow: 0 0 5px rgba(145, 182, 223, 0.3);
+}
+
+.new-post-field textarea {
+  height: 200px;
+  resize: vertical;
+}
+
+.new-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.new-post-tag {
+  background: #eaf2fc;
+  color: #668bb9;
+  padding: 10px 16px;
+  border-radius: 20px;
+}
+
+.new-post-tag label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.new-post-tag input {
+  margin-right: 5px;
+}
+
+.new-post-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.new-post-submit {
+  width: 260px;
+  padding: 15px;
+  background: #91b6df;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.new-post-submit:hover {
+  background: #719dce;
+}
+
+.new-post-cancel {
+  color: #668bb9;
+  text-decoration: none;
+}
+
+.new-post-message {
+  text-align: center;
+  color: #83a9d6;
+  margin-top: 30px;
+}
+
+/* 投稿一覧の「新しい投稿をする」ボタン */
+.new-post-button {
+  background-color: #91b6df !important;
+  color: white !important;
+  border: none !important;
+  text-decoration: none;
+  border-radius: 30px;
+  padding: 13px 35px;
+  display: inline-block;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(130, 169, 215, 0.2);
+}
+
+.new-post-button:hover {
+  background-color: #719dce !important;
+}
