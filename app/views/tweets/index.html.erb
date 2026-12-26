@@ -2,7 +2,7 @@
 <!-- ヘッダー -->
 <header class="site-header">
   <div class="site-logo">
-    HONNE TIME
+    ♡ HONNE TIME
   </div>
 
   <div class="header-login">
@@ -16,44 +16,59 @@
 <% unless tag_filtered %>
   <section class="main-features">
 
-    <!-- 一番大きな診断 -->
+    <!-- 診断カード -->
     <div class="feature-diagnosis">
+
+      <div class="girls-images">
+        <%= image_tag "girls.png", class: "girls-image" %>
+      </div>
+
       <div class="feature-text">
         <h2>コミュニケーション診断</h2>
         <p>あなたはどんなときに本音を話しやすい？</p>
+
         <%= link_to "診断をはじめる ♡", perfumes_path %>
       </div>
+
     </div>
 
-    <!-- お題ガチャ・投稿一覧 -->
+    <!-- 下の2つのカードを横並びにする -->
     <div class="feature-sub">
 
       <!-- お題ガチャ -->
       <div class="feature-gacha">
+
+        <div class="gacha-images">
+          <%= image_tag "gacha.png", class: "gacha-image" %>
+        </div>
+
         <h3>お題ガチャ</h3>
         <p>今日話したいテーマをランダムに引いてみよう！</p>
+
         <%= link_to "お題を引く ♡", prompts_path %>
+
       </div>
 
       <!-- 投稿一覧 -->
       <div class="feature-posts">
+
+        <div class="message-images">
+          <%= image_tag "message.png", class: "message-image" %>
+        </div>
+
         <h3>投稿一覧</h3>
         <p>みんなのおすすめの遊び方を見てみよう！</p>
+
         <%= link_to "投稿を見てみる ♡", list_tweets_path %>
+
       </div>
 
     </div>
+
   </section>
 <% end %>
 
-
-
-
-  
-
-  <!-- メインページに戻る -->
-  <% if tag_filtered %>
-    <%= link_to "メインページに戻る", tweets_path %>
-  <% end %>
-
-</section>
+<!-- メインページに戻る -->
+<% if tag_filtered %>
+  <%= link_to "メインページに戻る", tweets_path %>
+<% end %>
