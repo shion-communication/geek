@@ -70,6 +70,6 @@ group :production do
   gem 'pg'
 end
 
-gem "sqlite3", "~> 2.10"
+gem "sqlite3", "~> 2.12"
 
 gem 'devise'
